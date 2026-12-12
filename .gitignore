@@ -1,0 +1,7 @@
+HW3/.cache/
+__pycache__/
+*.py[cod]
+*.pt
+*.pth
+.cache/
+.ipynb_checkpoints/
