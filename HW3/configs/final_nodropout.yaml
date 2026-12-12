@@ -1,0 +1,36 @@
+# Конфигурация запуска. Имена полей см. src/train.py, src/data.py, src/model.py.
+# Модель final (лучшая из прежних экспериментов): ConvClassifier, 96x96, AdamW 5e-4, 25 эпох; без Dropout (dropout: 0.0). Единственное отличие от final_dropout — dropout.
+name: final_nodropout
+seed: 13
+data:
+  size: 96
+  val_fraction: 0.15
+  num_workers: 0
+  augment:
+    flip: true
+    translate: 0.1
+    scale: 0.1
+    rotate: 10
+    brightness: 0.3
+    contrast: 0.3
+    saturation: 0.2
+  stack_fraction: 0.15
+model:
+  type: conv_classifier
+  num_blocks: 4
+  base_channels: 64
+  channel_multiplier: 2
+  head_sizes:
+  - 128
+  pool_size: 2
+  stride: 2
+  batch_norm: true
+  dropout: 0.0
+train:
+  epochs: 25
+  batch_size: 128
+  optimizer: adamw
+  lr: 0.0005
+  weight_decay: 0.001
+predict:
+  tta: false

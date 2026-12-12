@@ -1,0 +1,39 @@
+# ===== Состав стекинга и список обучаемых моделей (один файл для src.stack и src.run) =====
+# Каждый участник — одна строка. Поменять состав:
+#   1) enabled: false/true у участника;
+#   2) в командной строке:  python -m src.stack fit ... --members a,b,c   или   --exclude x;
+#   3) добавить строку: name (уникальное), config (yaml модели), weights (куда сохранить веса),
+#      pretrain (необязательно): {config, weights} — предобучение на другом датасете перед стадией train.
+# Нужно не менее 2 включённых участников. У всех должны совпадать seed, val_fraction и stack_fraction.
+# Выборочное обучение:  python -m src.run list | train --models final_dropout,cifar_ft [--stages pretrain|train] [--force]
+selection_metric: macro_f1        # macro_f1 | micro_f1 — по чему выбираются гиперпараметры и способ объединения
+
+members:
+  - {name: final_dropout,   config: configs/final_dropout.yaml,   weights: models/final_dropout.pt,   enabled: true}
+  - {name: final_nodropout, config: configs/final_nodropout.yaml, weights: models/final_nodropout.pt, enabled: true}
+  - name: cifar_ft
+    config: configs/cifar_ft.yaml
+    weights: models/cifar_ft.pt
+    enabled: true
+    pretrain: {config: configs/pretrain_cifar10.yaml, weights: models/pretrain_cifar10.pt}
+  # --- запасные участники (включите enabled: true или укажите в --members) ---
+  - {name: cnn_cw,   config: configs/stack/stack_cnn_cw.yaml,   weights: models/stack_cnn_cw.pt,   enabled: false}
+  - {name: cnn72_cw, config: configs/stack/stack_cnn72_cw.yaml, weights: models/stack_cnn72_cw.pt, enabled: false}
+
+# ===== Валидация мета-модели (можно не трогать) =====
+# Базовые модели обучены на train, выбраны по val; мета-модель обучается и оценивается ТОЛЬКО на stack-части
+# (её базовые модели не видели). Оценка — вложенная кросс-валидация: outer_folds — внешние фолды для итоговой оценки,
+# inner_folds — внутренние для подбора C и выбора способа. bootstrap — число повторов для доверительных интервалов.
+meta:
+  outer_folds: 5
+  inner_folds: 3
+  final_folds: 5
+  seed: 13
+  C_grid: [0.03, 0.1, 0.3, 1.0]
+  tau_grid: [0.25, 0.5, 0.75, 1.0]
+  bootstrap: 1000
+
+output:
+  meta: models/stack_meta.pkl
+  report: reports/stack_report.json
+  figure: reports/figures/stack_per_class_f1.png

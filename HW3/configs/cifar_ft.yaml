@@ -1,0 +1,45 @@
+# Конфигурация запуска. Имена полей см. src/train.py, src/data.py, src/pretrain.py.
+# Дообучение на Симпсонах CNN, предобученной на CIFAR-10 (configs/pretrain_cifar10.yaml).
+# finetune.freeze_epochs — сколько первых эпох учится только новая голова; backbone_lr_mult — во сколько раз
+# скорость обучения свёрточной части ниже, чем у головы. Под macro-F1: class_weight: sqrt, select_by: macro_f1, TTA.
+name: cifar_ft
+seed: 13
+data:
+  size: 64
+  val_fraction: 0.15
+  stack_fraction: 0.15
+  num_workers: 0
+  augment:
+    flip: true
+    translate: 0.1
+    scale: 0.1
+    rotate: 10
+    brightness: 0.3
+    contrast: 0.3
+    saturation: 0.2
+model:
+  type: cnn
+  widths:
+  - 32
+  - 64
+  - 128
+  - 256
+  batch_norm: true
+  dropout: 0.1
+  head_dropout: 0.3
+  init_from: models/pretrain_cifar10.pt
+train:
+  epochs: 25
+  batch_size: 64
+  optimizer: adamw
+  lr: 0.003
+  weight_decay: 0.0001
+  label_smoothing: 0.1
+  scheduler: onecycle
+  class_weight: sqrt
+  select_by: macro_f1
+  finetune:
+    freeze_epochs: 2
+    backbone_lr_mult: 0.3
+predict:
+  tta: true

@@ -1,0 +1,40 @@
+# Конфигурация запуска. Имена полей см. src/train.py, src/data.py, src/pretrain.py.
+# Предобучение на CIFAR-10 (семинар 11). Та же свёрточная часть, что у моделей для Симпсонов.
+# size: 64 — разрешение, как у Симпсонов (32 в 4 раза быстрее, но перенос хуже согласован по масштабу).
+# train_size/val_size — сколько картинок CIFAR-10 брать (поровну по 10 классам, максимум 45000/5000).
+name: pretrain_cifar10
+seed: 13
+data:
+  source: cifar10
+  root: data_cifar
+  train_size: 30000
+  val_size: 5000
+  size: 64
+  num_workers: 0
+  augment:
+    flip: true
+    crop_padding: 8
+    brightness: 0.3
+    contrast: 0.3
+model:
+  type: cnn
+  widths:
+  - 32
+  - 64
+  - 128
+  - 256
+  batch_norm: true
+  dropout: 0.1
+  head_dropout: 0.3
+train:
+  epochs: 12
+  batch_size: 128
+  optimizer: adamw
+  lr: 0.003
+  weight_decay: 0.0001
+  label_smoothing: 0.1
+  scheduler: onecycle
+output:
+  weights: models/pretrain_cifar10.pt
+predict:
+  tta: false
