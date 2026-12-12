@@ -1,0 +1,77 @@
+{
+  "tag": "exp2_cifar_dropout",
+  "protocol": "holdout",
+  "meta_split": "stack",
+  "meta_size": 3141,
+  "members": [
+    "cifar_ft",
+    "final_dropout"
+  ],
+  "selection_metric": "macro_f1",
+  "single_models": {
+    "cifar_ft": {
+      "val": {
+        "micro_f1": 0.9426934097421203,
+        "macro_f1": 0.861073625619106
+      },
+      "stack": {
+        "micro_f1": 0.9411015600127348,
+        "macro_f1": 0.8639044475350515
+      }
+    },
+    "final_dropout": {
+      "val": {
+        "micro_f1": 0.9143584845590577,
+        "macro_f1": 0.7652114123408409
+      },
+      "stack": {
+        "micro_f1": 0.9134033747214263,
+        "macro_f1": 0.7778152361136235
+      }
+    }
+  },
+  "nested_cv": {
+    "mean": {
+      "micro_f1": 0.9369627507163324,
+      "macro_f1": 0.860096342023599
+    },
+    "mean_adjust": {
+      "micro_f1": 0.9340974212034384,
+      "macro_f1": 0.8529658633187193
+    },
+    "meta_lr": {
+      "micro_f1": 0.9293218720152817,
+      "macro_f1": 0.7742188833439614
+    }
+  },
+  "procedure": {
+    "micro_f1": 0.9350525310410697,
+    "macro_f1": 0.8539022609021453
+  },
+  "fold_choices": [
+    "mean",
+    "mean",
+    "mean_adjust",
+    "mean",
+    "mean"
+  ],
+  "bootstrap_vs_best_single": {
+    "best_single": "cifar_ft",
+    "stack_macro_ci95": [
+      0.8112973026568183,
+      0.8916131105296546
+    ],
+    "best_single_macro_ci95": [
+      0.8325048041448166,
+      0.905538873655487
+    ],
+    "diff_mean": -0.01692842825826419,
+    "diff_ci95": [
+      -0.044475209433051346,
+      0.006689859291090915
+    ],
+    "p_stack_better": 0.107
+  },
+  "final_method": "mean",
+  "final_params": {}
+}

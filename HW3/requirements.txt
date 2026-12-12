@@ -1,0 +1,8 @@
+# Минимальные версии, с которыми написан код (torchvision.transforms.v2 требует torchvision>=0.16).
+# Перед сдачей замените на точные версии вашего окружения: python -m pip freeze | grep -iE "torch|numpy|pillow|pyyaml|matplotlib"
+torch>=2.2
+torchvision>=0.17
+numpy>=1.26
+pillow>=10.0
+pyyaml>=6.0
+matplotlib>=3.8
